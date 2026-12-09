@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frappuccino — Where every cup tells a story</title>
+  <meta name="description" content="Blended, iced and drizzled. Find your Frappuccino, pick your milk, and find the branch closest to you." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Caveat:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Shared SVG symbols -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <radialGradient id="beanFill" cx="35%" cy="30%" r="80%">
+        <stop offset="0" stop-color="#a0663a" />
+        <stop offset=".55" stop-color="#6b3b1d" />
+        <stop offset="1" stop-color="#2e1608" />
+      </radialGradient>
+      <symbol id="bean" viewBox="0 0 40 56">
+        <ellipse cx="20" cy="28" rx="18" ry="26" fill="url(#beanFill)" />
+        <path d="M21 3c-9 14 8 30-1 50" stroke="#24110a" stroke-width="3.2" fill="none" stroke-linecap="round" />
+        <ellipse cx="13" cy="17" rx="3" ry="7" fill="#fff" opacity=".18" transform="rotate(-18 13 17)" />
+      </symbol>
+      <symbol id="bag" viewBox="0 0 24 24">
+        <path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M9 10V6.5a3 3 0 0 1 6 0V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a href="#top" class="wordmark">STARBUCKS<span>®</span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#menu">Menu</a>
+      <a href="#quality">Our beans</a>
+      <a href="#popular">Popular</a>
+      <a href="#branches">Branches</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="cart-btn" id="cartOpen" aria-label="Open cart">
+      <svg><use href="#bag"/></svg>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <svg class="bean b1" data-depth="18"><use href="#bean"/></svg>
+      <svg class="bean b2 soft" data-depth="-26"><use href="#bean"/></svg>
+      <svg class="bean b3" data-depth="12"><use href="#bean"/></svg>
+      <svg class="bean b4 blur" data-depth="-40"><use href="#bean"/></svg>
+
+      <div class="hero-copy">
+        <p class="eyebrow">Where every cup tells a story.</p>
+        <h1 class="hero-title">What's <em>yours</em>?</h1>
+
+        <div class="hero-product" id="heroProduct">
+          <h2 class="hp-name" id="hpName">Frappuccino Coffee Delight</h2>
+          <p class="hp-desc" id="hpDesc">Espresso, cold milk and ice, blended thick and streaked with caramel. The one people come back for twice in a week.</p>
+          <div class="hp-meta">
+            <div class="hp-rating">
+              <span class="label">Best rating</span>
+              <span class="stars" id="hpStars">4.9</span>
+            </div>
+            <div class="hp-price" id="hpPrice">$8.60</div>
+          </div>
+          <button class="btn btn-light" id="heroAdd">
+            Add to cart
+            <svg><use href="#arrow"/></svg>
+          </button>
+        </div>
+
+        <div class="hero-thumbs" id="heroThumbs" role="tablist" aria-label="Choose a drink"></div>
+      </div>
+
+      <div class="hero-stage">
+        <div class="slab">
+          <span class="vert vert-solid">FRAPPUCCINO</span>
+          <span class="vert vert-outline">FRAPPUCCINO</span>
+        </div>
+        <div class="cup-wrap">
+          <div class="cup-shadow"></div>
+          <img src="img/caramel-swirl.png" alt="Caramel swirl Frappuccino" class="hero-cup" id="heroCup" />
+        </div>
+        <p class="scribble scribble-hero">blended to order,<br/>never pre-made
+          <svg viewBox="0 0 90 60" class="doodle"><path d="M4 8c30-6 60 4 70 34m0 0-10-6m10 6 4-11" /></svg>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ MENU ============ -->
+    <section class="menu" id="menu">
+      <div class="tabs" id="tabs" role="tablist">
+        <button class="tab is-active" data-filter="all">Drinks</button>
+        <button class="tab" data-filter="blended">Blended</button>
+        <button class="tab" data-filter="iced">Iced</button>
+        <button class="tab" data-filter="seasonal">Seasonal</button>
+        <span class="tab-ink" id="tabInk"></span>
+      </div>
+
+      <div class="carousel">
+        <button class="car-arrow prev" id="prev" aria-label="Previous drink"><svg><use href="#arrow"/></svg></button>
+        <div class="car-viewport">
+          <div class="car-track" id="track"></div>
+        </div>
+        <button class="car-arrow next" id="next" aria-label="Next drink"><svg><use href="#arrow"/></svg></button>
+      </div>
+      <p class="car-hint">Tap a cup, pick your milk — price updates as you go.</p>
+    </section>
+
+    <!-- ============ QUALITY ============ -->
+    <section class="quality" id="quality">
+      <svg class="bean q1" data-depth="20"><use href="#bean"/></svg>
+      <svg class="bean q2 blur" data-depth="-30"><use href="#bean"/></svg>
+      <svg class="bean q3 soft" data-depth="14"><use href="#bean"/></svg>
+
+      <div class="q-head">
+        <h2 class="q-line q-top">Unmatched</h2>
+        <h2 class="q-line q-bottom"><span>Qu</span><span class="gap"></span><span>ty</span></h2>
+        <img src="img/mocha-frapp.png" alt="" class="q-cup" id="qCup" />
+      </div>
+
+      <p class="q-note left">
+        <svg viewBox="0 0 80 70" class="doodle"><path d="M70 6C40 0 8 18 22 40c8 12 30 4 18-8-9-9-30 4-34 30m0 0 9-3m-9 3-2-9"/></svg>
+        Every sip starts as a green bean picked by hand, roasted dark and slow, and ground minutes before it hits the blender.
+      </p>
+      <p class="q-note right">
+        <svg viewBox="0 0 80 70" class="doodle"><path d="M10 64C14 34 40 14 70 8m0 0-10-2m10 2-5 9"/></svg>
+        Same recipe in every branch. Same 3 shots, same 24 seconds, same thick finish.
+      </p>
+
+      <div class="bands" aria-hidden="true">
+        <div class="band band-back"><div class="band-row" data-word="ESPRESSO"></div></div>
+        <div class="band band-front"><div class="band-row" data-word="STARBUCKS"></div></div>
+      </div>
+
+      <ul class="q-stats">
+        <li><b data-count="30">0</b><span>coffee regions sourced</span></li>
+        <li><b data-count="24">0</b><span>seconds per espresso pull</span></li>
+        <li><b data-count="87">0</b><span>ways to customise a cup</span></li>
+      </ul>
+    </section>
+
+    <!-- ============ POPULAR ============ -->
+    <section class="popular" id="popular">
+      <h2 class="flag">Popular</h2>
+      <p class="pop-sub">What the morning crowd actually orders.</p>
+
+      <div class="pop-grid">
+        <article class="pop pop-round" data-name="Mocha Brew" data-price="6.90" data-img="img/mocha-frapp.png">
+          <div class="pop-disc"></div>
+          <img src="img/mocha-frapp.png" alt="Mocha Brew" />
+          <button class="pop-cart" aria-label="Add Mocha Brew to cart"><svg><use href="#bag"/></svg></button>
+          <div class="pop-label">Mocha Brew</div>
+          <p class="pop-price">$6.90 <small>· whipped, dark drizzle</small></p>
+        </article>
+
+        <article class="pop pop-card" data-name="Vanilla Latte" data-price="5.80" data-img="img/vanilla-bean.png">
+          <div class="pop-panel"><span class="pop-rank">No. 2</span></div>
+          <img src="img/vanilla-bean.png" alt="Vanilla Latte" />
+          <div class="pop-label">Vanilla Latte</div>
+          <button class="btn btn-mini">Add to cart</button>
+        </article>
+
+        <article class="pop pop-card" data-name="Java Chip Cold" data-price="6.40" data-img="img/java-chip.png">
+          <div class="pop-panel"><span class="pop-rank">No. 3</span></div>
+          <img src="img/java-chip.png" alt="Java Chip Cold" />
+          <div class="pop-label">Java Chip Cold</div>
+          <button class="btn btn-mini">Add to cart</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ BRANCHES ============ -->
+    <section class="branches" id="branches">
+      <div class="br-side"><h2>Our Branches</h2></div>
+      <div class="br-grid" id="brGrid">
+        <article class="branch">
+          <div class="map" data-seed="3"></div>
+          <div class="br-info">
+            <h3>New York</h3>
+            <p>214 Mercer Street, SoHo<br/>New York, NY 10012</p>
+            <span class="open" data-open="6" data-close="22">6:00 – 22:00</span>
+          </div>
+        </article>
+        <article class="branch">
+          <div class="map" data-seed="11"></div>
+          <div class="br-info">
+            <h3>Seattle</h3>
+            <p>88 Pine Street, Pike Place<br/>Seattle, WA 98101</p>
+            <span class="open" data-open="5" data-close="21">5:00 – 21:00</span>
+          </div>
+        </article>
+        <article class="branch">
+          <div class="map" data-seed="27"></div>
+          <div class="br-info">
+            <h3>Chicago</h3>
+            <p>401 N Wabash Avenue<br/>Chicago, IL 60611</p>
+            <span class="open" data-open="6" data-close="20">6:00 – 20:00</span>
+          </div>
+        </article>
+        <article class="branch">
+          <div class="map" data-seed="42"></div>
+          <div class="br-info">
+            <h3>Austin</h3>
+            <p>1100 South Congress Ave<br/>Austin, TX 78704</p>
+            <span class="open" data-open="7" data-close="23">7:00 – 23:00</span>
+          </div>
+        </article>
+      </div>
+      <a href="#branches" class="more">More branches</a>
+    </section>
+
+    <div class="strip" aria-hidden="true"><div class="band-row" data-word="STARBUCKS"></div></div>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact" id="contact">
+      <form class="c-form" id="cForm" novalidate>
+        <h2>Contact</h2>
+        <label>Name
+          <input type="text" name="name" placeholder="What should we call you?" required />
+        </label>
+        <label>Email
+          <input type="email" name="email" placeholder="you@example.com" required />
+        </label>
+        <label>Message
+          <textarea name="msg" rows="3" placeholder="Catering, feedback, a drink we should bring back…"></textarea>
+        </label>
+        <button class="btn btn-green" type="submit">Submit</button>
+      </form>
+
+      <div class="c-reply" id="cReply">
+        <div class="c-reply-inner">
+          <h3 id="replyTitle">Say hello.</h3>
+          <p id="replyText">A real person on our team reads every note — usually within a day.</p>
+        </div>
+        <a href="#top" class="round-arrow" aria-label="Back to top"><svg><use href="#arrow"/></svg></a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="f-panel">
+      <div class="f-brand">
+        <a href="#top" class="wordmark">STARBUCKS<span>®</span></a>
+        <p>Meet the treat with a chilled coffee finish — the classic Frappuccino. Coffee, ice and everything nice. That's a Frappuccino.</p>
+      </div>
+
+      <div class="f-badge">
+        <svg viewBox="0 0 200 200" class="badge-ring">
+          <defs><path id="ring" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" /></defs>
+          <text><textPath href="#ring">HANDCRAFTED SINCE 1971 · BLENDED TO ORDER · </textPath></text>
+        </svg>
+        <img src="img/caramel-swirl.png" alt="" />
+      </div>
+
+      <div class="f-sub">
+        <h3>Subscribe</h3>
+        <form class="sub-form" id="subForm">
+          <input type="email" placeholder="Enter your email" required aria-label="Email" />
+          <button aria-label="Subscribe"><svg><use href="#arrow"/></svg></button>
+        </form>
+        <p class="sub-note" id="subNote">New drinks, early. No spam, once a month at most.</p>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© <span id="year"></span> Frappuccino concept</span>
+      <span>Concept design · not affiliated with Starbucks Corporation</span>
+    </div>
+    <div class="giant" aria-hidden="true">CONTACT</div>
+  </footer>
+
+  <!-- ============ CART ============ -->
+  <div class="scrim" id="scrim"></div>
+  <aside class="cart" id="cart" aria-label="Your order">
+    <div class="cart-head">
+      <h3>Your order</h3>
+      <button id="cartClose" aria-label="Close cart">×</button>
+    </div>
+    <ul class="cart-list" id="cartList"></ul>
+    <div class="cart-foot">
+      <div class="cart-total"><span>Total</span><b id="cartTotal">$0.00</b></div>
+      <button class="btn btn-green full" id="checkout">Order for pickup</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
